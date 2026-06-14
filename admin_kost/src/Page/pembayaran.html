@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Pembayaran - ThohaKost.ID</title>
+    <!-- Themify Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+    <!-- Google Fonts Poppins -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <!-- Style CSS path relative from src/Page -->
+    <link rel="stylesheet" href="../CSS/Style.css?v=1.2">
+</head>
+
+<body class="page-pembayaran">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3 class="dashboard">
+                <span class="sidebar-icon"><ion-icon name="business-outline"></ion-icon></span>
+                <span>ThohaKost.ID</span>
+            </h3>
+            <span class="ti-menu-alt" id="menuToggle"></span>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <a href="../../index.html">
+                        <span class="ti-home"></span>
+                        <span>Beranda</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./kamar.html">
+                        <span class="ti-layout"></span>
+                        <span>Kamar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./penghuni.html">
+                        <span class="ti-id-badge"></span>
+                        <span>Penghuni</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="./pembayaran.html">
+                        <span class="ti-wallet"></span>
+                        <span>Pembayaran</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="btnLogout">
+                        <span class="ti-power-off"></span>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span class="ti-menu-alt hamburger-btn" id="menuToggleMobile"></span>
+                <div class="search-wrapper">
+                    <span class="ti-search"></span>
+                    <input type="search" placeholder="Cari pembayaran...">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="social-icons">
+                    <span class="ti-bell"></span>
+                    <span class="ti-comment"></span>
+                </div>
+                <div class="user-avatar-wrapper">
+                    <div class="user-initials-avatar">AD</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="dashboard-body">
+            <div class="card-header-mockup" style="margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 class="section-title-mockup" style="margin-bottom: 5px; font-size: 1.6rem;">Kelola Pembayaran</h1>
+                    <p style="color: var(--text-grey); font-size: 0.9rem;">Riwayat pembayaran sewa kost ThohaKost.ID</p>
+                </div>
+                <button class="btn-classic btn-primary-classic" id="btnTambahPembayaran">+ Catat Pembayaran</button>
+            </div>
+
+            <!-- Table Card -->
+            <div class="recent-activity-card">
+                <div class="table-responsive">
+                    <table class="table-mockup">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">No.</th>
+                                <th>Nama Penghuni</th>
+                                <th>No. Kamar</th>
+                                <th>Bulan Tagihan</th>
+                                <th>Tanggal Bayar</th>
+                                <th>Jumlah</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pembayaranTableBody">
+                            <!-- Populated dynamically by pembayaran.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Navigation for Mobile -->
+    <div class="bottom-nav">
+        <a href="../../index.html" class="bottom-nav-item">
+            <span class="ti-home"></span>
+            <span>Beranda</span>
+        </a>
+        <a href="./kamar.html" class="bottom-nav-item">
+            <span class="ti-layout"></span>
+            <span>Kamar</span>
+        </a>
+        <a href="./penghuni.html" class="bottom-nav-item">
+            <span class="ti-id-badge"></span>
+            <span>Penghuni</span>
+        </a>
+        <a href="./pembayaran.html" class="bottom-nav-item active">
+            <span class="ti-wallet"></span>
+            <span>Pembayaran</span>
+        </a>
+    </div>
+
+    <!-- Modal Form (Tambah/Edit Pembayaran) -->
+    <div id="modalPembayaran" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modalPembayaranTitle" style="font-weight: 700;">Catat Pembayaran</span>
+                <span class="modal-close" id="btnClosePembayaranModal">&times;</span>
+            </div>
+            <form id="formPembayaran">
+                <input type="hidden" id="pembayaranIndex">
+                
+                <div class="form-group">
+                    <label for="namaPembayaran">Nama Penghuni</label>
+                    <select id="namaPembayaran" required>
+                        <!-- Populated dynamically with active tenants -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="noKamarPembayaran">No. Kamar</label>
+                    <!-- Read-only, auto filled when tenant selected -->
+                    <input type="text" id="noKamarPembayaran" readonly placeholder="Auto-fill dari nama penghuni">
+                </div>
+
+                <div class="form-group">
+                    <label for="bulanPembayaran">Bulan Tagihan</label>
+                    <select id="bulanPembayaran" required>
+                        <option value="Januari 2026">Januari 2026</option>
+                        <option value="Februari 2026">Februari 2026</option>
+                        <option value="Maret 2026">Maret 2026</option>
+                        <option value="April 2026">April 2026</option>
+                        <option value="Mei 2026">Mei 2026</option>
+                        <option value="Juni 2026">Juni 2026</option>
+                        <option value="Juli 2026">Juli 2026</option>
+                        <option value="Agustus 2026">Agustus 2026</option>
+                        <option value="September 2026">September 2026</option>
+                        <option value="Oktober 2026">Oktober 2026</option>
+                        <option value="November 2026">November 2026</option>
+                        <option value="Desember 2026">Desember 2026</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tglPembayaran">Tanggal Pembayaran</label>
+                    <input type="date" id="tglPembayaran" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jumlahPembayaran">Jumlah Pembayaran (Rp)</label>
+                    <input type="number" id="jumlahPembayaran" required placeholder="Misal: 1200000">
+                </div>
+
+                <div class="form-group">
+                    <label for="statusPembayaran">Status</label>
+                    <select id="statusPembayaran">
+                        <!-- Only "Lunas" and "Belum" as requested -->
+                        <option value="Lunas">Lunas</option>
+                        <option value="Belum">Belum</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-classic btn-secondary-classic" id="btnCancelPembayaranModal">Batal</button>
+                    <button type="submit" class="btn-classic btn-primary-classic">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content" style="max-width: 380px;">
+            <div class="modal-header">
+                <span style="font-weight: 700;">Konfirmasi Hapus</span>
+                <span class="modal-close" id="btnCloseConfirmModal">&times;</span>
+            </div>
+            <p style="font-size: 0.95rem; margin-bottom: 10px;">Apakah Anda yakin ingin menghapus data riwayat pembayaran ini?</p>
+            <div class="modal-footer">
+                <button type="button" class="btn-classic btn-secondary-classic" id="btnCancelConfirmModal">Batal</button>
+                <button type="button" id="btnConfirmDelete" class="btn-classic btn-danger-classic">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Ionicons Script -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Database Layer -->
+    <script src="../JS/database.js"></script>
+    <!-- JS Logic path -->
+    <script src="../JS/dashboard.js"></script>
+    <script src="../JS/pembayaran.js"></script>
+</body>
+
+</html>

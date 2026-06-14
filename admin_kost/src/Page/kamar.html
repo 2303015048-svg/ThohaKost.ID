@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kamar - ThohaKost.ID</title>
+    <!-- Themify Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+    <!-- Google Fonts Poppins -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <!-- Style CSS path relative from src/Page -->
+    <link rel="stylesheet" href="../CSS/Style.css?v=1.2">
+</head>
+
+<body class="page-kamar">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3 class="dashboard">
+                <span class="sidebar-icon"><ion-icon name="business-outline"></ion-icon></span>
+                <span>ThohaKost.ID</span>
+            </h3>
+            <span class="ti-menu-alt" id="menuToggle"></span>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <a href="../../index.html">
+                        <span class="ti-home"></span>
+                        <span>Beranda</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="./kamar.html">
+                        <span class="ti-layout"></span>
+                        <span>Kamar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./penghuni.html">
+                        <span class="ti-id-badge"></span>
+                        <span>Penghuni</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./pembayaran.html">
+                        <span class="ti-wallet"></span>
+                        <span>Pembayaran</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="btnLogout">
+                        <span class="ti-power-off"></span>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span class="ti-menu-alt hamburger-btn" id="menuToggleMobile"></span>
+                <div class="search-wrapper">
+                    <span class="ti-search"></span>
+                    <input type="search" placeholder="Cari kamar...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="social-icons">
+                    <span class="ti-bell"></span>
+                    <span class="ti-comment"></span>
+                </div>
+                <div class="user-avatar-wrapper">
+                    <div class="user-initials-avatar">AD</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="dashboard-body">
+            <div class="card-header-mockup"
+                style="margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 class="section-title-mockup" style="margin-bottom: 5px; font-size: 1.6rem;">Kelola Kamar</h1>
+                    <p style="color: var(--text-grey); font-size: 0.9rem;">Daftar, edit, dan tambah data kamar
+                        ThohaKost.ID</p>
+                </div>
+                <button class="btn-classic btn-primary-classic" id="btnTambahKamar">+ Tambah Kamar</button>
+            </div>
+
+            <!-- Table Card -->
+            <div class="recent-activity-card">
+                <div class="table-responsive">
+                    <table class="table-mockup">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">No.</th>
+                                <th>No. Kamar</th>
+                                <th>Tipe Kamar</th>
+                                <th>Harga Bulanan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kamarTableBody">
+                            <!-- Populated dynamically by kamar.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Navigation for Mobile -->
+    <div class="bottom-nav">
+        <a href="../../index.html" class="bottom-nav-item">
+            <span class="ti-home"></span>
+            <span>Beranda</span>
+        </a>
+        <a href="./kamar.html" class="bottom-nav-item active">
+            <span class="ti-layout"></span>
+            <span>Kamar</span>
+        </a>
+        <a href="./penghuni.html" class="bottom-nav-item">
+            <span class="ti-id-badge"></span>
+            <span>Penghuni</span>
+        </a>
+        <a href="./pembayaran.html" class="bottom-nav-item">
+            <span class="ti-wallet"></span>
+            <span>Pembayaran</span>
+        </a>
+    </div>
+
+    <!-- Modal Form (Tambah/Edit Kamar) -->
+    <div id="modalKamar" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modalKamarTitle" style="font-weight: 700;">Tambah Kamar</span>
+                <span class="modal-close" id="btnCloseKamarModal">&times;</span>
+            </div>
+            <form id="formKamar">
+                <input type="hidden" id="kamarIndex">
+                <div class="form-group">
+                    <label for="noKamar">No. Kamar</label>
+                    <input type="text" id="noKamar" required placeholder="Misal: Kamar 101">
+                </div>
+                <div class="form-group">
+                    <label for="tipeKamar">Tipe Kamar</label>
+                    <select id="tipeKamar">
+                        <option value="Standar (L.1.KL)">Standar (L.1.KL)</option>
+                        <option value="Standar (L2.KD)">Standar (L2.KD)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="hargaKamar">Harga Bulanan (Rp)</label>
+                    <input type="number" id="hargaKamar" required placeholder="Misal: 1200000">
+                </div>
+                <div class="form-group">
+                    <label for="statusKamar">Status</label>
+                    <select id="statusKamar">
+                        <option value="Kosong">Kosong</option>
+                        <option value="Terisi">Terisi</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-classic btn-secondary-classic"
+                        id="btnCancelKamarModal">Batal</button>
+                    <button type="submit" class="btn-classic btn-primary-classic">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content" style="max-width: 380px;">
+            <div class="modal-header">
+                <span style="font-weight: 700;">Konfirmasi Hapus</span>
+                <span class="modal-close" id="btnCloseConfirmModal">&times;</span>
+            </div>
+            <p style="font-size: 0.95rem; margin-bottom: 10px;">Apakah Anda yakin ingin menghapus data kamar ini?</p>
+            <div class="modal-footer">
+                <button type="button" class="btn-classic btn-secondary-classic"
+                    id="btnCancelConfirmModal">Batal</button>
+                <button type="button" id="btnConfirmDelete" class="btn-classic btn-danger-classic">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Ionicons Script -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Database Layer -->
+    <script src="../JS/database.js"></script>
+    <!-- JS Logic path -->
+    <script src="../JS/dashboard.js"></script>
+    <script src="../JS/kamar.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThohaKost.ID - Dashboard Kost</title>
+    <!-- Themify Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+    <!-- Google Fonts Poppins -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <!-- Root style path -->
+    <link rel="stylesheet" href="./src/CSS/Style.css">
+</head>
+
+<body class="page-dashboard">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3 class="dashboard">
+                <span class="sidebar-icon"><ion-icon name="business-outline"></ion-icon></span>
+                <span>ThohaKost.ID</span>
+            </h3>
+            <span class="ti-menu-alt" id="menuToggle"></span>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul>
+                <li class="active">
+                    <a href="./index.html">
+                        <span class="ti-home"></span>
+                        <span>Beranda</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./src/Page/kamar.html">
+                        <span class="ti-layout"></span>
+                        <span>Kamar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./src/Page/penghuni.html">
+                        <span class="ti-id-badge"></span>
+                        <span>Penghuni</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./src/Page/pembayaran.html">
+                        <span class="ti-wallet"></span>
+                        <span>Pembayaran</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="btnLogout">
+                        <span class="ti-power-off"></span>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span class="ti-menu-alt hamburger-btn" id="menuToggleMobile"></span>
+                <div class="search-wrapper">
+                    <span class="ti-search"></span>
+                    <input type="search" placeholder="Search">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="social-icons">
+                    <span class="ti-bell"></span>
+                    <span class="ti-comment"></span>
+                </div>
+                <div class="user-avatar-wrapper">
+                    <div class="user-initials-avatar">AD</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard body -->
+        <main class="dashboard-body">
+
+            <!-- Simplified Cards Grid (Total Kamar, Penghuni Aktif, Tagihan Bulan Ini) -->
+            <div class="stats-grid">
+                <!-- Card 1: Total Kamar -->
+                <div class="card-stat-mockup">
+                    <div class="card-header-mockup">
+                        <p class="card-label-mockup">Total Kamar</p>
+                        <span class="card-icon-mockup"><span class="ti-home"></span></span>
+                    </div>
+                    <h2 class="card-value-mockup" id="stat-total-rooms">0</h2>
+                    <a href="./src/Page/kamar.html" class="card-link-mockup">Lihat Detail <span
+                            class="ti-arrow-right"></span></a>
+                </div>
+
+                <!-- Card 2: Penghuni Aktif -->
+                <div class="card-stat-mockup">
+                    <div class="card-header-mockup">
+                        <p class="card-label-mockup">Penghuni Aktif</p>
+                        <span class="card-icon-mockup"><span class="ti-id-badge"></span></span>
+                    </div>
+                    <h2 class="card-value-mockup" id="stat-active-tenants">0</h2>
+                    <a href="./src/Page/penghuni.html" class="card-link-mockup">Lihat Detail <span
+                            class="ti-arrow-right"></span></a>
+                </div>
+
+                <!-- Card 3: Tagihan Bulan Ini -->
+                <div class="card-stat-mockup">
+                    <div class="card-header-mockup">
+                        <p class="card-label-mockup">Tagihan Bulan Ini</p>
+                        <span class="card-icon-mockup"><span class="ti-wallet"></span></span>
+                    </div>
+                    <h2 class="card-value-mockup" id="stat-monthly-billing">Rp 0</h2>
+                    <a href="./src/Page/pembayaran.html" class="card-link-mockup">Lihat Detail <span
+                            class="ti-arrow-right"></span></a>
+                </div>
+            </div>
+
+            <!-- Lower Layout Grid -->
+            <div class="lower-layout-grid">
+                <!-- Recent Activity Table -->
+                <div class="recent-activity-card">
+                    <h2 class="section-title-mockup">Aktivitas Pembayaran Terbaru</h2>
+                    <div class="table-responsive">
+                        <table class="table-mockup">
+                            <thead>
+                                <tr>
+                                    <th>Nama Penghuni</th>
+                                    <th>Tanggal Mulai</th>
+                                    <th>Tanggal Selesai</th>
+                                    <th>No. Kamar</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-payments-tbody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-grey);">Tidak ada
+                                        aktivitas terbaru</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Bottom Navigation for Mobile -->
+    <div class="bottom-nav">
+        <a href="./index.html" class="bottom-nav-item active">
+            <span class="ti-home"></span>
+            <span>Beranda</span>
+        </a>
+        <a href="./src/Page/kamar.html" class="bottom-nav-item">
+            <span class="ti-layout"></span>
+            <span>Kamar</span>
+        </a>
+        <a href="./src/Page/penghuni.html" class="bottom-nav-item">
+            <span class="ti-id-badge"></span>
+            <span>Penghuni</span>
+        </a>
+        <a href="./src/Page/pembayaran.html" class="bottom-nav-item">
+            <span class="ti-wallet"></span>
+            <span>Pembayaran</span>
+        </a>
+    </div>
+
+
+
+    <!-- Ionicons Script -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Database Layer -->
+    <script src="./src/JS/database.js"></script>
+    <!-- Root JS path -->
+    <script src="./src/JS/dashboard.js"></script>
+</body>
+
+</html>
